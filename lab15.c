@@ -7,6 +7,7 @@
 #define MAX_R 20
 #define MAX_C 20
 #define S7 7
+#define GAMES 22
 
 int task1();
 int task2();
@@ -219,32 +220,23 @@ int task2()
 
 int dz()
 {
-    int m[MAX_R][MAX_C];
-    int rows, cols, i, j, best_row = 0;
-    int row_sum, max_sum = 0;
-    printf("\nДомашнее задание\n");
-    printf("Введите размеры матрицы (строки столбцы, 1..20): ");
-    if (scanf("%d %d", &rows, &cols) != 2 || rows < 1 || rows > MAX_R || cols < 1 || cols > MAX_C)
+    int games[2][GAMES];
+    int j, wins = 0, losses = 0, draws = 0;
+    printf("\nДомашнее задание (вариант 20: 22 игры футбольной команды)\n");
+    for (j = 0; j < GAMES; j++)
     {
-        printf("Неверные размеры.\n");
-        return 0;
+        games[0][j] = rand() % 6;
+        games[1][j] = rand() % 6;
+        if (games[0][j] > games[1][j]) wins++;
+        else if (games[0][j] < games[1][j]) losses++;
+        else draws++;
     }
-    for (i = 0; i < rows; i++)
-    {
-        row_sum = 0;
-        for (j = 0; j < cols; j++)
-        {
-            m[i][j] = -20 + rand() % 41;
-            row_sum += m[i][j];
-            printf("%4d", m[i][j]);
-        }
-        printf("  | сумма = %d\n", row_sum);
-        if (i == 0 || row_sum > max_sum)
-        {
-            max_sum = row_sum;
-            best_row = i;
-        }
-    }
-    printf("Строка с максимальной суммой: %d (сумма = %d)\n", best_row, max_sum);
+    printf("Забито:    ");
+    for (j = 0; j < GAMES; j++)
+        printf("%3d", games[0][j]);
+    printf("\nПропущено: ");
+    for (j = 0; j < GAMES; j++)
+        printf("%3d", games[1][j]);
+    printf("\nВыигрышей: %d, проигрышей: %d (ничьих: %d)\n", wins, losses, draws);
     return 0;
 }
